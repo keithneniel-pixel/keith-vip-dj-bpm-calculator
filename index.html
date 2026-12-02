@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Offline DJ BPM double-time and half-time calculator.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>DJ BPM Calculator</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--panel:#121722;--panel2:#171f2c;--line:#273244;--muted:#8e9bad;--text:#f4f7fb;--accent:#b7ff36;--accent2:#52e0c4}
+    *{box-sizing:border-box} body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -10%,#1d2a37 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px 16px}
+    .app{width:min(100%,480px)} .top{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+    .logo{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#0a0d10;display:grid;place-items:center;font-size:22px;font-weight:950;box-shadow:0 0 28px #b7ff3630}
+    .brand{font-size:12px;letter-spacing:.18em;color:var(--muted);font-weight:800}.brand strong{display:block;color:var(--text);font-size:18px;letter-spacing:.04em;margin-top:3px}
+    .pill{margin-left:auto;border:1px solid #355047;color:var(--accent2);border-radius:99px;padding:7px 10px;font-size:10px;letter-spacing:.12em;font-weight:800}
+    .hero{text-align:center;margin:10px 0 24px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.22em;font-weight:900}.hero h1{font-size:clamp(29px,8vw,40px);line-height:1.05;margin:9px 0 8px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);font-size:14px}
+    .input-card{background:linear-gradient(145deg,#171f2b,#10151e);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 18px 55px #0006}
+    label{display:block;color:#aab5c5;font-size:11px;letter-spacing:.16em;font-weight:900;margin:0 0 10px}
+    .input-wrap{display:flex;align-items:center;background:#090d14;border:1px solid #344256;border-radius:16px;padding:4px 16px;transition:.2s}
+    .input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #b7ff3618}
+    input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:white;font-size:42px;font-weight:850;letter-spacing:-.04em;padding:10px 0;font-variant-numeric:tabular-nums}
+    input::placeholder{color:#4c5868}.unit{font-size:13px;color:var(--muted);font-weight:800}
+    .hint{color:#738094;font-size:11px;margin:9px 2px 0}
+    .results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .result{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px 15px;min-width:0}
+    .result.primary{border-color:#617d2d;background:linear-gradient(145deg,#1a2517,#121922)}
+    .result .tag{font-size:10px;letter-spacing:.15em;font-weight:900;color:var(--muted)}
+    .result.primary .tag{color:var(--accent)}
+    .value{font-size:clamp(27px,7vw,36px);font-weight:900;letter-spacing:-.05em;margin:10px 0 3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .result small{font-size:11px;color:#7f8b9d}
+    .actions{display:flex;gap:10px;margin-top:16px}
+    button{border:0;border-radius:14px;padding:15px 18px;font:800 13px inherit;cursor:pointer;min-height:50px}
+    .reset{background:#222c3a;color:#e6edf7;flex:1;border:1px solid #344256}
+    .copy{background:var(--accent);color:#10150a;flex:1}
+    button:active{transform:scale(.98)}
+    .foot{text-align:center;color:#657184;font-size:11px;margin:22px 0 0;line-height:1.7}
+    .foot span{color:#aab5c5}
+    @media(max-width:360px){.input-card{padding:16px}.result{padding:14px 11px}.results{gap:8px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="logo">♫</div>
+      <div class="brand">KEITH VIP<strong>DJ TOOLKIT</strong></div>
+      <div class="pill">● OFFLINE READY</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">TEMPO CONVERTER</div>
+      <h1>BPM DOUBLE-TIME<br>& HALF-TIME</h1>
+      <p>Quick tempo matching for your next DJ set.</p>
+    </section>
+    <section class="input-card">
+      <label for="bpm">ORIGINAL BPM</label>
+      <div class="input-wrap">
+        <input id="bpm" type="number" inputmode="decimal" min="1" max="500" step="0.1" placeholder="120" autocomplete="off">
+        <span class="unit">BPM</span>
+      </div>
+      <div class="hint">Enter a track's BPM to calculate both tempo ranges.</div>
+      <div class="results" aria-live="polite">
+        <div class="result primary">
+          <div class="tag">2× DOUBLE TIME</div>
+          <div class="value" id="double">—</div>
+          <small>Twice the original tempo</small>
+        </div>
+        <div class="result">
+          <div class="tag">½ HALF TIME</div>
+          <div class="value" id="half">—</div>
+          <small>Half the original tempo</small>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="reset" id="reset" type="button">↺ &nbsp; RESET</button>
+        <button class="copy" id="copy" type="button">COPY RESULTS</button>
+      </div>
+    </section>
+    <p class="foot"><span>BUILT FOR DJs</span> · No internet required after first load<br>Double-check the beat feel before mixing.</p>
+  </main>
+  <script>
+    const bpm = document.getElementById('bpm');
+    const doubled = document.getElementById('double');
+    const halved = document.getElementById('half');
+    const fmt = n => Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    function calculate(){
+      const raw = bpm.value.trim();
+      const n = Number(raw);
+      if(!raw || !Number.isFinite(n) || n <= 0 || n > 500){
+        doubled.textContent = '—'; halved.textContent = '—'; return;
+      }
+      doubled.textContent = fmt(n * 2);
+      halved.textContent = fmt(n / 2);
+    }
+    bpm.addEventListener('input', calculate);
+    document.getElementById('reset').addEventListener('click',()=>{bpm.value='';calculate();bpm.focus();});
+    document.getElementById('copy').addEventListener('click',async()=>{
+      const raw=bpm.value.trim(), n=Number(raw);
+      if(!raw || !Number.isFinite(n) || n<=0 || n>500){bpm.focus();return;}
+      const message=`Original: ${fmt(n)} BPM\\nDouble-time: ${fmt(n*2)} BPM\\nHalf-time: ${fmt(n/2)} BPM`;
+      const btn=document.getElementById('copy');
+      try{await navigator.clipboard.writeText(message);btn.textContent='COPIED ✓';}
+      catch(e){btn.textContent='COPY NOT AVAILABLE';}
+      setTimeout(()=>btn.textContent='COPY RESULTS',1400);
+    });
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  </script>
+</body>
+</html>
